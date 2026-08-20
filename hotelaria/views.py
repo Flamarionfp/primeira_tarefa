@@ -1,4 +1,6 @@
+from pathlib import Path
 from django.shortcuts import render
+from django.conf import settings
 
 FILIAL_ATUAL = 5
 
@@ -60,5 +62,14 @@ def funcionarios(request):
 
 
 def hoteis(request):
-    contexto = {"fotos": [f"hotelaria/img/{numero}.jpg" for numero in range(1, 7)]}
+    diretorio = (
+        Path(settings.BASE_DIR)
+        / "hotelaria"
+        / "static"
+        / "hotelaria"
+        / "img"
+    )
+
+    quantidade_fotos_hoteis = len(list(diretorio.iterdir()))
+    contexto = {"fotos": [f"hotelaria/img/{numero}.jpg" for numero in range(1, quantidade_fotos_hoteis + 1)]}
     return render(request, "hotelaria/hoteis.html", contexto)
