@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Hoop Hotéis{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'hotelaria/css/style.css' %}">
+</head>
+<body>
+
+    {% include "hotelaria/partials/_menu.html" %}
+
+    <main>
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer>
+        Flamarion, Gerson e Matheus
+    </footer>
+
+</body>
+</html>

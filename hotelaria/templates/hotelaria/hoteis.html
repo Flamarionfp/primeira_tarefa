@@ -1,0 +1,14 @@
+{% extends "hotelaria/partials/_base.html" %}
+{% load static %}
+
+{% block titulo %}Hotéis | Hoop Hotéis{% endblock %}
+
+{% block conteudo %}
+    <h1>Fotos dos Hoteis da rede Hoop</h1>
+
+    <div class="galeria">
+        {% for foto in fotos %}
+            <img src="{% static foto %}" alt="Foto de um hotel da rede Hoop">
+        {% endfor %}
+    </div>
+{% endblock %}

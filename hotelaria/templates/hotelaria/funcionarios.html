@@ -1,0 +1,14 @@
+{% extends "hotelaria/partials/_base.html" %}
+
+{% block titulo %}Funcionários | Hoop Hotéis{% endblock %}
+
+{% block conteudo %}
+    <h1>Funcionários da Hoop Hotéis</h1>
+    <h2>Lista de Funcionários:</h2>
+
+    <ol>
+        {% for funcionario in funcionarios %}
+            <li>{{ funcionario }}</li>
+        {% endfor %}
+    </ol>
+{% endblock %}
